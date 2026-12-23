@@ -9,7 +9,7 @@ Building backend systems that hold up through retries, duplicates and crashes.
 📍 Mumbai, India
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Lokesh_Dhingra-0A66C2?style=flat)](https://www.linkedin.com/in/lokesh-dhingra/)
-[![Building WorkSphere](https://img.shields.io/badge/Building-WorkSphere-3178C6?style=flat&logo=typescript&logoColor=white)](https://github.com/dhingralokesh20/SaasPlatform/tree/dev)
+[![Building WorkSphere](https://img.shields.io/badge/Building-WorkSphere-3178C6?style=flat&logo=typescript&logoColor=white)](https://github.com/dhingralokesh20/SaasPlatform)
 
 [About](#about-me) · [WorkSphere](#what-im-building) · [Failure scenarios](#what-happens-when) · [Tech](#tech-i-work-with) · [Connect](#lets-connect)
 
@@ -41,7 +41,7 @@ My professional code lives in private repositories, so here's the short version:
 
 ## What I'm building
 
-### 🚀 [WorkSphere](https://github.com/dhingralokesh20/SaasPlatform/tree/dev)
+### 🚀 [WorkSphere](https://github.com/dhingralokesh20/SaasPlatform)
 
 > A multi-tenant SaaS platform I'm building outside work to explore backend and distributed-system problems beyond CRUD.
 
@@ -85,7 +85,7 @@ Pick a failure and guess the answer before you open it. 👇
 
 The event isn't lost. It was saved in the **same PostgreSQL transaction** as the change, so the outbox worker can retry it: up to 5 times, with exponential backoff starting at 5 seconds.
 
-🔎 [Read the outbox service](https://github.com/dhingralokesh20/SaasPlatform/blob/dev/apps/identity-service/src/services/outboxEvent.service.ts)
+🔎 [Read the outbox service](https://github.com/dhingralokesh20/SaasPlatform/blob/main/apps/identity-service/src/services/outboxEvent.service.ts)
 
 </details>
 
@@ -98,7 +98,7 @@ Its claim goes stale after 30 minutes and the event is scheduled for retry. A **
 
 The catch: Kafka may already have the message, so it can be published twice. Which leads to… 👇
 
-🔎 [Read the claim and recovery queries](https://github.com/dhingralokesh20/SaasPlatform/blob/dev/apps/identity-service/src/repositories/outboxEvent.repository.ts)
+🔎 [Read the claim and recovery queries](https://github.com/dhingralokesh20/SaasPlatform/blob/main/apps/identity-service/src/repositories/outboxEvent.repository.ts)
 
 </details>
 
@@ -109,18 +109,7 @@ The catch: Kafka may already have the message, so it can be published twice. Whi
 
 Only one email is queued. A **unique constraint on the event ID** settles it, even if both deliveries race past the first check.
 
-🔎 [Read the email repository](https://github.com/dhingralokesh20/SaasPlatform/blob/dev/apps/notification-service/src/email/repositories/email.repository.ts)
-
-</details>
-
-<details>
-<summary><b>🔐 …someone reuses an old refresh token?</b></summary>
-
-<br>
-
-The session is revoked and the request is rejected. Rotation holds a **database row lock**, so two refreshes can't both succeed with the same token.
-
-🔎 [Read the auth service](https://github.com/dhingralokesh20/SaasPlatform/blob/dev/apps/identity-service/src/services/auth.service.ts)
+🔎 [Read the email repository](https://github.com/dhingralokesh20/SaasPlatform/blob/main/apps/notification-service/src/email/repositories/email.repository.ts)
 
 </details>
 
@@ -131,7 +120,7 @@ The session is revoked and the request is rejected. Rotation holds a **database 
 
 They see ciphertext. The OTP is encrypted with **AES-256-GCM** before it enters the outbox and decrypted only when the email is rendered.
 
-🔎 [Read the encryption utility](https://github.com/dhingralokesh20/SaasPlatform/blob/dev/apps/identity-service/src/utils/otp-encryption.util.ts)
+🔎 [Read the encryption utility](https://github.com/dhingralokesh20/SaasPlatform/blob/main/apps/identity-service/src/utils/otp-encryption.util.ts)
 
 </details>
 
