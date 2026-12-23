@@ -25,14 +25,17 @@ I like the parts of backend engineering where the happy path isn't the interesti
 
 ### At work
 
+My professional code lives in private repositories, so here's the short version:
+
 **ACL Digital** · Full Stack Developer, mostly backend
 - Own a third-party integration that connects an internal workflow to an external case-management platform
+- Handle production incidents: find the root cause, write the RCA, fix it and backfill affected data
 - Migrated high-volume user data for a live platform
-- Improved the performance of a bulk-upload feature
 
 **Argusoft** · previously
-- Worked on the auth service and onboarding flows for a multi-tenant collaboration platform
-- Built Kafka-based saga workflows across services
+- Led a five-member auth team on a multi-tenant collaboration platform, and co-designed the service's architecture
+- Designed and built the registration, onboarding and OTP password-reset flows
+- Designed Kafka-based saga workflows across services, with compensation when a step fails
 
 ---
 
@@ -40,7 +43,7 @@ I like the parts of backend engineering where the happy path isn't the interesti
 
 ### 🚀 [WorkSphere](https://github.com/dhingralokesh20/SaasPlatform/tree/dev)
 
-> A multi-tenant SaaS platform I'm building to explore backend and distributed-system problems beyond CRUD.
+> A multi-tenant SaaS platform I'm building outside work to explore backend and distributed-system problems beyond CRUD.
 
 It's split into **Identity**, **Workspace** and **Notification** services. This is how an event, such as an OTP request, gets from an API call to an inbox:
 
